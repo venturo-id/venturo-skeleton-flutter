@@ -1,0 +1,67 @@
+name: venturo_skeleton
+description: "Flutter GetX MVC skeleton with adaptive (native Android/iOS) UI, global components, and a dummy API integration."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  # Color.withValues(), CardThemeData and other latest-Flutter APIs are used,
+  # so target a recent stable Flutter (3.27+, which bundles Dart 3.6+).
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management, routing & DI (GetX MVC)
+  get: ^4.6.6
+
+  # Networking
+  dio: ^5.7.0
+
+  # Local storage (token/session/cache)
+  get_storage: ^2.1.1
+
+  # Formatting (date, currency, number)
+  intl: ^0.19.0
+
+  # Cached, native-feeling images
+  cached_network_image: ^3.4.1
+
+  # Encrypted, OS-backed storage for secrets/tokens (Keychain / Keystore)
+  flutter_secure_storage: ^9.2.2
+
+  # SHA-256 for optional certificate pinning
+  crypto: ^3.0.6
+
+  # Firebase: analytics + crash reporting (per-flavor; see docs/FIREBASE.md)
+  firebase_core: ^3.8.0
+  firebase_analytics: ^11.3.6
+  firebase_crashlytics: ^4.1.6
+
+  # iOS-style icons (used by the adaptive layer)
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Mock data lives in Dart (lib/app/data/mock/) for type-safety — no asset
+  # bundle needed. Re-enable this block if you add image/JSON assets.
+  # assets:
+  #   - assets/images/
+
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: assets/fonts/Inter-Regular.ttf
+  #       - asset: assets/fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Inter-Bold.ttf
+  #         weight: 700

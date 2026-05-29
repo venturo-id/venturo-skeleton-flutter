@@ -1,0 +1,7 @@
+{
+  "ENV": "prod",
+  "BASE_URL": "https://api.example.com",
+  "USE_MOCK": false,
+  "API_KEY": "REPLACE_ME",
+  "SENTRY_DSN": ""
+}

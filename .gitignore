@@ -1,0 +1,99 @@
+# ======================================================================
+# Flutter / Dart
+# ======================================================================
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+flutter_*.png
+linked_*.ds
+unlinked.ds
+unlinked_spec.ds
+generated_plugin_registrant.*
+*.g.dart.bak
+doc/api/
+coverage/
+.fvm/
+
+# Symbolication / obfuscation output (keep these OUT of git; archive them in CI)
+app.*.symbols
+app.*.map.json
+/build/symbols/
+
+# ======================================================================
+# IDEs / editors
+# ======================================================================
+.idea/
+*.iml
+*.iws
+.atom/
+*.swp
+*.DS_Store
+
+# VS Code: ignore everything except shared launch/tasks configs so flavor
+# run-configs can be committed for the team.
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# ======================================================================
+# Android
+# ======================================================================
+android/.gradle/
+android/captures/
+android/.idea/
+android/local.properties
+android/**/GeneratedPluginRegistrant.java
+android/key.properties
+*.jks
+*.keystore
+
+# ======================================================================
+# iOS / macOS
+# ======================================================================
+ios/Flutter/Flutter.framework/
+ios/Flutter/Flutter.podspec
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/ephemeral/
+ios/Pods/
+ios/.symlinks/
+ios/Runner/GeneratedPluginRegistrant.*
+**/Podfile.lock
+*.xcuserstate
+**/xcuserdata/
+
+# ======================================================================
+# SECURITY — never commit secrets, keystores, or signing config
+# ======================================================================
+# Signing
+key.properties
+key.properties.local
+
+# Firebase config (generated, contains project keys). Use the *.example /
+# CI-injected files instead. Covers root and per-flavor source sets.
+android/app/google-services.json
+android/app/src/*/google-services.json
+ios/Runner/GoogleService-Info.plist
+ios/Runner/**/GoogleService-Info.plist
+
+# Generated FlutterFire config. It embeds API keys; most teams keep it OUT of
+# git and regenerate via `flutterfire configure` (or inject in CI). If your keys
+# are public/non-sensitive and you prefer to commit it, delete the next line.
+lib/firebase_options.dart
+
+# Environment / dart-define files (real values). Templates are force-kept below.
+.env
+.env.*
+env/*.json
+!env/*.json.example
+
+# Certs & private keys
+*.pem
+*.p12
+*.cer
+*.mobileprovision

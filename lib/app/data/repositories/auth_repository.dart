@@ -1,0 +1,83 @@
+import 'package:venturo_skeleton/app/core/config/app_config.dart';
+import 'package:venturo_skeleton/app/core/network/api_result.dart';
+import 'package:venturo_skeleton/app/data/mock/mock_data.dart';
+import 'package:venturo_skeleton/app/data/models/user_model.dart';
+import 'package:venturo_skeleton/app/data/providers/auth_provider.dart';
+import 'package:venturo_skeleton/app/data/repositories/base_repository.dart';
+import 'package:venturo_skeleton/app/data/services/secure_storage_service.dart';
+import 'package:venturo_skeleton/app/data/services/storage_service.dart';
+
+/// Business-facing data API for authentication. Controllers depend on THIS,
+/// never on AuthProvider or Dio directly. Handles the mock toggle, error
+/// mapping (via [guard]), and session persistence:
+///   - auth tokens  → [SecureStorageService] (encrypted, Keychain/Keystore)
+///   - user profile → [StorageService] (non-sensitive cache)
+class AuthRepository extends BaseRepository {
+  final AuthProvider _provider;
+  final StorageService _storage;
+  final SecureStorageService _secureStorage;
+  final AppConfig _config;
+
+  AuthRepository({
+    required AuthProvider provider,
+    required StorageService storage,
+    required SecureStorageService secureStorage,
+    required AppConfig config,
+  }) : _provider = provider,
+       _storage = storage,
+       _secureStorage = secureStorage,
+       _config = config;
+
+  bool get isLoggedIn => _secureStorage.hasSession;
+  UserModel? get cachedUser => _storage.user;
+
+  Future<ApiResult<UserModel>> login({
+    required String username,
+    required String password,
+  }) {
+    return guard(() async {
+      if (_config.useMock) {
+        await Future<void>.delayed(_config.mockLatency);
+        const user = MockData.user;
+        await _secureStorage.saveTokens(
+          accessToken: 'mock-access-token',
+          refreshToken: 'mock-refresh-token',
+        );
+        await _storage.saveUser(user);
+        return user;
+      }
+
+      final data = await _provider.login(
+        username: username,
+        password: password,
+      );
+      final user = UserModel.fromJson(data);
+      // dummyjson returns `accessToken` (newer) or `token` (older).
+      final access = (data['accessToken'] ?? data['token']) as String?;
+      final refresh = data['refreshToken'] as String?;
+      if (access != null && access.isNotEmpty) {
+        await _secureStorage.saveTokens(
+          accessToken: access,
+          refreshToken: refresh,
+        );
+      }
+      await _storage.saveUser(user);
+      return user;
+    });
+  }
+
+  Future<ApiResult<UserModel>> fetchProfile() {
+    return guard(() async {
+      if (_config.useMock) {
+        await Future<void>.delayed(_config.mockLatency);
+        return _storage.user ?? MockData.user;
+      }
+      return _provider.me();
+    });
+  }
+
+  Future<void> logout() async {
+    await _secureStorage.clearTokens();
+    await _storage.clearUser();
+  }
+}

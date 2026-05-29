@@ -1,0 +1,36 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "build/**"
+  errors:
+    # Using print() in app code is almost always a mistake — use AppLogger.
+    avoid_print: warning
+
+linter:
+  rules:
+    # --- Consistency / readability ---
+    always_declare_return_types: true
+    prefer_single_quotes: true
+    prefer_final_locals: true
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    require_trailing_commas: true
+    sort_child_properties_last: true
+    unnecessary_late: true
+    use_super_parameters: true
+
+    # --- Safety ---
+    avoid_dynamic_calls: true
+    avoid_empty_else: true
+    cancel_subscriptions: true
+    close_sinks: true
+    throw_in_finally: true
+
+    # --- Project conventions (see docs/PATTERNS.md) ---
+    # Keep widgets and controllers in their own files.
+    file_names: true
+    # Avoid relative imports across the lib boundary; use package: imports.
+    always_use_package_imports: true

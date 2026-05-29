@@ -1,0 +1,7 @@
+{
+  "ENV": "dev",
+  "BASE_URL": "https://dummyjson.com",
+  "USE_MOCK": true,
+  "API_KEY": "REPLACE_ME",
+  "SENTRY_DSN": ""
+}
