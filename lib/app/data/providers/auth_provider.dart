@@ -24,4 +24,14 @@ class AuthProvider {
     final res = await _dio.get(ApiConstants.me);
     return UserModel.fromJson(res.data as Map<String, dynamic>);
   }
+
+  /// Exchanges a refresh token for a new access/refresh token pair.
+  /// Providers throw; the repository maps the error.
+  Future<Map<String, dynamic>> refresh({required String refresh}) async {
+    final res = await _dio.post(
+      ApiConstants.refresh,
+      data: {'refreshToken': refresh},
+    );
+    return res.data as Map<String, dynamic>;
+  }
 }

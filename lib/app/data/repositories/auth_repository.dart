@@ -1,5 +1,6 @@
 import 'package:venturo_skeleton/app/core/config/app_config.dart';
 import 'package:venturo_skeleton/app/core/network/api_result.dart';
+import 'package:venturo_skeleton/app/core/utils/logger.dart';
 import 'package:venturo_skeleton/app/data/mock/mock_data.dart';
 import 'package:venturo_skeleton/app/data/models/user_model.dart';
 import 'package:venturo_skeleton/app/data/providers/auth_provider.dart';
@@ -74,6 +75,39 @@ class AuthRepository extends BaseRepository {
       }
       return _provider.me();
     });
+  }
+
+  /// Attempts to exchange the stored refresh token for a new token pair.
+  ///
+  /// Returns true when new tokens are saved and the session is extended.
+  /// Returns false (never throws) so callers treat false as "session dead".
+  Future<bool> refreshSession() async {
+    if (_config.useMock) {
+      await Future<void>.delayed(_config.mockLatency);
+      await _secureStorage.saveTokens(
+        accessToken: 'mock-access-refreshed',
+        refreshToken: 'mock-refresh-refreshed',
+      );
+      return true;
+    }
+
+    final refreshTokenValue = _secureStorage.refreshToken;
+    if (refreshTokenValue == null || refreshTokenValue.isEmpty) return false;
+
+    try {
+      final data = await _provider.refresh(refresh: refreshTokenValue);
+      final access = (data['accessToken'] ?? data['token']) as String?;
+      final newRefresh = data['refreshToken'] as String?;
+      if (access == null || access.isEmpty) return false;
+      await _secureStorage.saveTokens(
+        accessToken: access,
+        refreshToken: newRefresh,
+      );
+      return true;
+    } catch (e, st) {
+      AppLogger.e('Token refresh failed', tag: 'AUTH', error: e, stackTrace: st);
+      return false;
+    }
   }
 
   Future<void> logout() async {

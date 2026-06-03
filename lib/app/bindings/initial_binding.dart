@@ -31,6 +31,9 @@ class InitialBinding extends Bindings {
         // Sync read from the in-memory token cache (hydrated in bootstrap).
         tokenProvider: () => secureStorage.accessToken,
         onUnauthorized: _handleUnauthorized,
+        // Deferred Get.find so AuthRepository is resolved at call-time, not
+        // at DioClient construction time (AuthRepository isn't registered yet).
+        refreshToken: () => Get.find<AuthRepository>().refreshSession(),
       ),
       permanent: true,
     );

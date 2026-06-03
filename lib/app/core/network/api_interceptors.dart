@@ -18,22 +18,76 @@ class AuthInterceptor extends Interceptor {
   }
 }
 
-/// Reacts to 401 responses by clearing the session and redirecting to login.
-/// The actual side-effect is provided by InitialBinding via [onUnauthorized].
-class UnauthorizedInterceptor extends Interceptor {
+/// Handles 401 responses by attempting a token refresh before giving up.
+///
+/// Uses [QueuedInterceptor] so that multiple concurrent 401s don't each
+/// trigger an independent refresh race — they queue and the first one
+/// performs the refresh while the rest wait and then retry with the new token.
+///
+/// The [dioGetter] closure avoids circular construction: the Dio instance
+/// must exist before the interceptor can re-issue requests, but interceptors
+/// are registered during Dio construction.
+class UnauthorizedInterceptor extends QueuedInterceptor {
+  final Future<bool> Function() refreshToken;
   final void Function() onUnauthorized;
-  bool _handling = false;
+  final String? Function() tokenProvider;
+  final Dio Function() dioGetter;
 
-  UnauthorizedInterceptor(this.onUnauthorized);
+  static const _kRefreshedKey = '__refreshed';
+
+  UnauthorizedInterceptor({
+    required this.refreshToken,
+    required this.onUnauthorized,
+    required this.tokenProvider,
+    required this.dioGetter,
+  });
 
   @override
-  void onError(DioException err, ErrorInterceptorHandler handler) {
-    if (err.response?.statusCode == 401 && !_handling) {
-      _handling = true;
-      onUnauthorized();
-      _handling = false;
+  Future<void> onError(
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
+    if (err.response?.statusCode != 401) {
+      handler.next(err);
+      return;
     }
-    handler.next(err);
+
+    // A 401 on a request that already carried a refreshed token means the
+    // refresh itself produced an invalid token — bail out immediately.
+    if (err.requestOptions.extra[_kRefreshedKey] == true) {
+      AppLogger.w('Token refresh produced an invalid token — logging out.', tag: 'AUTH');
+      onUnauthorized();
+      handler.next(err);
+      return;
+    }
+
+    AppLogger.d('401 received — attempting token refresh.', tag: 'AUTH');
+    final refreshed = await refreshToken();
+
+    if (!refreshed) {
+      AppLogger.w('Token refresh failed — logging out.', tag: 'AUTH');
+      onUnauthorized();
+      handler.next(err);
+      return;
+    }
+
+    AppLogger.d('Token refreshed — retrying original request.', tag: 'AUTH');
+
+    final options = err.requestOptions;
+    options.extra[_kRefreshedKey] = true;
+
+    // Re-attach the freshly saved token from the in-memory cache.
+    final newToken = tokenProvider();
+    if (newToken != null && newToken.isNotEmpty) {
+      options.headers['Authorization'] = 'Bearer $newToken';
+    }
+
+    try {
+      final response = await dioGetter().fetch<dynamic>(options);
+      handler.resolve(response);
+    } on DioException catch (e) {
+      handler.next(e);
+    }
   }
 }
 

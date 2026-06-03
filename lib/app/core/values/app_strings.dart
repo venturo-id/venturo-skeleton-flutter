@@ -33,4 +33,7 @@ class AppStrings {
   static const String logoutTitle = 'Sign out?';
   static const String logoutMessage =
       'You will need to sign in again to continue.';
+
+  // Connectivity
+  static const String noInternetConnection = 'Tidak ada koneksi internet';
 }

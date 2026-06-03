@@ -3,6 +3,7 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:venturo_skeleton/app/app.dart';
@@ -11,7 +12,10 @@ import 'package:venturo_skeleton/app/core/config/flavor.dart';
 import 'package:venturo_skeleton/app/core/platform/app_platform.dart';
 import 'package:venturo_skeleton/app/core/utils/logger.dart';
 import 'package:venturo_skeleton/app/data/services/analytics_service.dart';
+import 'package:venturo_skeleton/app/data/services/connectivity_service.dart';
 import 'package:venturo_skeleton/app/data/services/crash_reporting_service.dart';
+import 'package:venturo_skeleton/app/data/services/haptic_service.dart';
+import 'package:venturo_skeleton/app/data/services/permission_service.dart';
 import 'package:venturo_skeleton/app/data/services/storage_service.dart';
 import 'package:venturo_skeleton/app/data/services/secure_storage_service.dart';
 import 'package:venturo_skeleton/firebase_options.dart';
@@ -25,7 +29,10 @@ import 'package:venturo_skeleton/firebase_options.dart';
 Future<void> bootstrap(Flavor flavor) async {
   await runZonedGuarded<Future<void>>(
     () async {
-      WidgetsFlutterBinding.ensureInitialized();
+      final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+      // Hold the native splash up until the first frame is scheduled in
+      // `VenturoApp` — prevents a white flash between native and Dart UI.
+      FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
       FlavorConfig.init(flavor);
       AppConfig.init(flavor);
@@ -37,6 +44,12 @@ Future<void> bootstrap(Flavor flavor) async {
       final secureStorage = Get.put(SecureStorageService(), permanent: true);
       await secureStorage.init();
       AppPlatform.override = storage.platformOverride;
+
+      // Connectivity, permissions, haptics — app-wide, permanent.
+      final connectivity = Get.put(ConnectivityService(), permanent: true);
+      await connectivity.init();
+      Get.put(PermissionService(), permanent: true);
+      Get.put(HapticService(), permanent: true);
 
       // Firebase: attempt init only when the flavor wants it. If options are still
       // placeholders (or init fails), we degrade gracefully — services stay no-op.

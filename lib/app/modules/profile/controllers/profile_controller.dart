@@ -28,10 +28,10 @@ class ProfileController extends BaseController {
     loadProfile();
   }
 
-  Future<void> loadProfile() => runGuarded(
+  Future<void> loadProfile() => runGuarded<UserModel>(
     _authRepository.fetchProfile,
     showLoading: user.value == null,
-    onSuccess: (data) => user.value = data,
+    onSuccess: user.call,
   );
 
   void setTheme(ThemeMode mode) {

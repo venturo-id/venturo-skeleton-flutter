@@ -42,10 +42,36 @@ dependencies:
   # iOS-style icons (used by the adaptive layer)
   cupertino_icons: ^1.0.8
 
+  # Runtime permissions (camera, photos, location, notifications, etc.)
+  permission_handler: ^11.3.1
+
+  # Network connectivity status stream (WiFi / mobile / none)
+  connectivity_plus: ^6.0.5
+
+  # App/package metadata (version, build number, package name)
+  package_info_plus: ^8.0.2
+
+  # Native splash screen — CLI generates assets, runtime preserves/removes it
+  # across the Dart bootstrap so there's no white flash between native and UI.
+  flutter_native_splash: ^2.4.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+
+flutter_native_splash:
+  # Background color matches AppColors.primary (Color(0xFF2563EB), blue-600).
+  # No image asset — solid brand color is the entire splash surface.
+  color: '#2563EB'
+  # Keep the same brand color in dark mode rather than falling back to black.
+  color_dark: '#2563EB'
+  fullscreen: false
+
+  # Android 12+ SplashScreen API — must be configured separately.
+  android_12:
+    color: '#2563EB'
+    color_dark: '#2563EB'
 
 flutter:
   uses-material-design: true

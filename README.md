@@ -11,9 +11,11 @@ iOS**, a catalog of **global components**, and a **dummy API integration**
 ## Highlights
 
 - **GetX MVC**: `View → Controller → Repository → Provider`, bindings per feature, GetX routing.
-- **Adaptive "native look"**: `AdaptiveScaffold`, adaptive nav bar/buttons/switches/dialogs/action sheets/pickers. A runtime toggle (in the Components tab) lets you preview iOS on Android and vice-versa.
-- **Global components**: buttons, inputs, **search field (debounced)**, **single/multi select bottom sheet with search**, **date & date-range pickers**, confirm dialog/sheet, snackbars, loading/empty/error states, shimmer skeletons, cards, chips, cached network image.
-- **Networking**: `dio` + interceptors (auth token, 401 → logout, logging), a sealed `ApiResult<T>`, typed `ApiException`.
+- **Adaptive "native look"**: `AdaptiveScaffold` + a full adaptive widget pack — app bar (incl. large-title sliver), nav bar, buttons, text & search fields, switch, checkbox, slider, segmented control, dialogs, action sheets, context menu, refresh, list tile, icons. A runtime toggle (in the Components tab) lets you preview iOS on Android and vice-versa.
+- **Global components**: buttons, inputs, **search field (debounced)**, **single/multi select bottom sheet with search**, **date & date-range pickers**, confirm dialog/sheet, snackbars, loading/empty/error states, shimmer skeletons, cards, chips, cached network image, **global offline banner**.
+- **Native splash**: `flutter_native_splash` configured per Android 12 SplashScreen API + legacy Android + iOS LaunchScreen — no white flash on cold start.
+- **Networking**: `dio` + interceptors — `AuthInterceptor` (Bearer), `RetryInterceptor` (idempotent verbs, exponential backoff + jitter on timeouts / 502 / 503 / 504), `UnauthorizedInterceptor` (queued; refreshes the token and replays the original request, only logs out if refresh itself fails), `LoggingInterceptor`. Plus a sealed `ApiResult<T>` and typed `ApiException`.
+- **Platform services**: `ConnectivityService` (RxBool online state), `PermissionService` (camera / photos / location / notifications + "open settings" helper), `HapticService` (light / medium / heavy / selection / success / error).
 - **Dummy integration**: real calls to dummyjson, plus a `USE_MOCK` flag for offline/local data.
 - **State handling**: `BaseController` + `ViewStatus` + `AppStateView` remove loading/error boilerplate.
 - **Flavors**: `dev` / `staging` / `prod` with separate entry points, env files, app ids, and app names (`docs/FLAVORS.md`).
@@ -22,27 +24,32 @@ iOS**, a catalog of **global components**, and a **dummy API integration**
 
 ## Prerequisites
 
-- Flutter **3.27+** (stable). Check with `flutter --version`.
-- This repo currently contains the Dart source (`lib/`), config, and docs. The native
-  platform folders (`android/`, `ios/`, `web/`, etc.) are **not** committed.
+- Flutter **3.27+** (stable). The repo is pinned to **3.44.1** via FVM (`.fvmrc`) —
+  install with `fvm install 3.44.1 && fvm use 3.44.1`. Verify with `fvm flutter --version`.
+- Android & iOS native folders are committed with flavors (`dev`/`staging`/`prod`) and
+  `com.venturo.skeleton` as the base application id. If you fork this template for another
+  product, regenerate with `flutter create --org <your.reverse.domain> .` and re-apply the
+  flavor snippets from `docs/FLAVORS.md`.
 
 ## First-time setup
 
 ```bash
-# 1) From the project root, generate the missing platform folders.
-#    This does NOT touch lib/ — it only adds android/ios/etc.
-#    (--project-name because the folder name has hyphens; --org sets the base appId.)
-flutter create --project-name venturo_skeleton --org com.venturo.skeleton .
+# 1) Pin the Flutter SDK via FVM (one-off per machine).
+fvm install 3.44.1 && fvm use 3.44.1
 
 # 2) Install dependencies.
-flutter pub get
+fvm flutter pub get
 
-# 3) Create your env file from the template (env/*.json is gitignored).
+# 3) (Re)generate native splash assets only if you change `flutter_native_splash:`
+#    in pubspec.yaml. The output is already committed.
+fvm dart run flutter_native_splash:create
+
+# 4) Create your env file from the template (env/*.json is gitignored).
 cp env/dev.json.example env/dev.json
 
-# 4) Run a flavor (entry point + native --flavor + env file).
-flutter run --flavor dev -t lib/main_dev.dart --dart-define-from-file=env/dev.json
-# `flutter run` with no -t defaults to the dev flavor.
+# 5) Run a flavor (entry point + native --flavor + env file).
+fvm flutter run --flavor dev -t lib/main_dev.dart --dart-define-from-file=env/dev.json
+# `fvm flutter run` with no -t defaults to the dev flavor.
 # For offline mock data, set "USE_MOCK": true inside env/dev.json.
 ```
 
@@ -93,7 +100,8 @@ lib/
     │   ├── config/      app_config.dart (runtime) + flavor.dart (per-flavor flags)
     │   ├── constants/   api_constants, storage_keys
     │   ├── extensions/  context/string/date helpers
-    │   ├── network/     dio_client, interceptors, api_exception, api_result, certificate_pinning
+    │   ├── network/     dio_client, api_interceptors (auth/unauthorized+refresh/logging),
+    │   │                retry_interceptor, api_exception, api_result, certificate_pinning
     │   ├── platform/    app_platform.dart      (isCupertino — the adaptive switch)
     │   ├── state/        view_state.dart        (ViewStatus enum)
     │   ├── theme/       colors, sizes, typography, theme
@@ -103,11 +111,15 @@ lib/
     │   ├── models/      user, product, paginated_list, select_option
     │   ├── providers/   raw Dio calls (auth, product)
     │   ├── repositories/ business data API returning ApiResult (+ mock toggle)
-    │   ├── services/    storage (get_storage), secure_storage, analytics, crash_reporting
+    │   ├── services/    storage, secure_storage, analytics, crash_reporting,
+    │   │                connectivity, permission, haptic
     │   └── mock/        mock_data.dart
     ├── global_widgets/  # reusable, adaptive UI — reuse before building new
-    │   ├── adaptive/    scaffold, app bar, button, text field, switch, loader,
-    │   │                dialog, action sheet, refresh, list tile, bottom nav, icons
+    │   ├── adaptive/    scaffold, large_title app bar, button, text field,
+    │   │                search field, switch, checkbox, slider, segmented control,
+    │   │                dialog, action sheet, context menu, refresh, list tile,
+    │   │                bottom nav, loader, icons
+    │   ├── banners/     offline_banner (global, wraps every route)
     │   ├── bottom_sheets/ app_bottom_sheet, selection (1/multi + search), confirm
     │   ├── pickers/     date_picker, date_range_picker
     │   ├── inputs/      app_text_field, search_field
@@ -142,4 +154,6 @@ helpers), `.vscode/launch.json` (per-flavor run configs), `.gitignore` (secrets/
 - The date-range filter on the Products screen filters client-side on a synthesised date
   (the dummy API has no per-product date) purely to demonstrate the picker; swap in a real
   field for production.
-"# venturo-skeleton-flutter" 
+- The token-refresh interceptor calls `AuthRepository.refreshSession()` (POST `/auth/refresh`
+  in real mode; mock mode just rotates the in-memory tokens). Point it at your real refresh
+  endpoint when you swap dummyjson for production. 

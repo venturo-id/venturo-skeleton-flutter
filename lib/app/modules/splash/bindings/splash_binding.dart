@@ -4,6 +4,6 @@ import 'package:venturo_skeleton/app/modules/splash/controllers/splash_controlle
 class SplashBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<SplashController>(() => SplashController());
+    Get.put<SplashController>(SplashController());
   }
 }

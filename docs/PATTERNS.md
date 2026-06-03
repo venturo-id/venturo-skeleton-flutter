@@ -141,12 +141,24 @@ Obx(() => AppStateView(
   switching on the `ApiResult` with `.fold(...)`.
 - Show user-facing errors with `AppSnackbar.error(e.message)` or the `ErrorView` (via `AppStateView`).
 - Never surface a raw `DioException` or stack trace to the UI.
+- **Transient failures are retried automatically** by `RetryInterceptor` (idempotent verbs
+  only: GET/HEAD/OPTIONS; exponential backoff with jitter; triggers on timeouts and
+  502/503/504). Don't add per-call retry loops.
+- **401s trigger a token refresh** via `UnauthorizedInterceptor` (a `QueuedInterceptor`, so
+  concurrent 401s serialise behind one refresh). The original request retries with the new
+  token automatically. Only if refresh itself fails does the session get cleared and the
+  user routed to login. Controllers and repositories see a normal `ApiResult` either way.
 
 ## 10. Dependency injection
 
-- **Services** (storage, dio): `Get.put(..., permanent: true)` in `main()` / `InitialBinding`.
-- **Providers & repositories**: `Get.lazyPut(..., fenix: true)` in `InitialBinding`.
-- **Controllers**: `Get.lazyPut(() => XController())` in the feature `Binding`, attached to the route in `AppPages`.
+- **Services** (storage, secure storage, connectivity, permissions, haptics, analytics,
+  crash reporting): `Get.put(..., permanent: true)` in `bootstrap()` BEFORE `runApp`.
+- **Dio + providers + repositories**: registered in `InitialBinding`. Dio and `DioClient`
+  are `Get.put` permanent; providers and repositories are `Get.lazyPut(..., fenix: true)`.
+- **Controllers**: `Get.lazyPut(() => XController())` in the feature `Binding`, attached to
+  the route in `AppPages`. For a controller whose view doesn't read `controller` in `build`
+  (e.g. a splash that only kicks off navigation in `onReady`), use `Get.put` so the
+  instance is created eagerly when the binding runs — `lazyPut` won't fire without a `find`.
 - Access dependencies with `Get.find<T>()`. Never construct a repository/provider inside a controller.
 
 ## 11. Routing
@@ -171,9 +183,27 @@ Obx(() => AppStateView(
 
 - Choose Material vs Cupertino with `AppPlatform.isCupertino` **only**.
 - Build screens with `AdaptiveScaffold`; use the adaptive widgets in `global_widgets/adaptive/`.
+- Available adaptive widgets: `AdaptiveScaffold`, `AdaptiveAppBar` (via scaffold),
+  `AdaptiveLargeTitleAppBar` (sliver), `AdaptiveBottomNav`, `AdaptiveButton`,
+  `AdaptiveTextField`, `AdaptiveSearchField`, `AdaptiveSwitch`, `AdaptiveCheckbox`,
+  `AdaptiveSlider`, `AdaptiveSegmentedControl<T>`, `AdaptiveDialog`, `AdaptiveActionSheet`,
+  `AdaptiveContextMenu`, `AdaptiveRefresh`, `AdaptiveListTile`, `AdaptiveLoader`,
+  `AdaptiveIcons`.
 - Never import `dart:io` `Platform` in UI code. See `docs/ADAPTIVE_UI.md`.
 
-## 14. Lints / style
+## 14. Platform services (connectivity, permissions, haptics)
+
+- **Connectivity**: read `Get.find<ConnectivityService>().isOnline` (an `RxBool`). The
+  `OfflineBanner` wrapping every route already shows a strip when offline — don't render
+  per-screen banners. Use the Rx in controllers if you need to gate retries or actions.
+- **Permissions**: never call `permission_handler` directly. Use
+  `Get.find<PermissionService>().ensureCamera()` / `ensurePhotos()` /
+  `ensureLocationWhenInUse()` / `ensureNotifications()`. They return `bool`; on
+  `permanentlyDenied` call `openSettingsIfNeeded(...)` to send the user to system settings.
+- **Haptics**: `Get.find<HapticService>().light()` / `medium()` / `heavy()` / `selection()`
+  / `success()` / `error()`. Fire-and-forget, never throws.
+
+## 15. Lints / style
 
 - `flutter analyze` must be clean. Single quotes, trailing commas, `const` constructors, package imports (`package:venturo_skeleton/...`).
 - Return types are explicit. Comments explain WHY, sparingly.

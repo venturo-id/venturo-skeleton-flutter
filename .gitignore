@@ -17,6 +17,9 @@ generated_plugin_registrant.*
 doc/api/
 coverage/
 .fvm/
+.claude-flow/
+.claude/
+
 
 # Symbolication / obfuscation output (keep these OUT of git; archive them in CI)
 app.*.symbols

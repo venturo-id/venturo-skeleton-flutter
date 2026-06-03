@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 
-/// Ergonomic shortcuts off BuildContext. Prefer `context.textTheme.titleLarge`
-/// over `Theme.of(context).textTheme.titleLarge`.
+// Re-export GetX's BuildContext extension so widgets that only import this
+// file still get `context.theme`, `context.textTheme`, `context.isDarkMode`,
+// `context.mediaQuery`, `context.isTablet` etc. Importing it from a single
+// source also prevents the "multiple extensions" ambiguity error when a file
+// also imports `package:get/get.dart`.
+export 'package:get/get_utils/src/extensions/context_extensions.dart';
+
+/// Ergonomic shortcuts off BuildContext that GetX does not already provide.
+/// Prefer `context.colors.primary` over `Theme.of(context).colorScheme.primary`.
 extension ContextX on BuildContext {
-  ThemeData get theme => Theme.of(this);
-  TextTheme get textTheme => theme.textTheme;
-  ColorScheme get colors => theme.colorScheme;
+  ColorScheme get colors => Theme.of(this).colorScheme;
 
-  MediaQueryData get mediaQuery => MediaQuery.of(this);
-  Size get screenSize => mediaQuery.size;
-  double get screenWidth => mediaQuery.size.width;
-  double get screenHeight => mediaQuery.size.height;
-  EdgeInsets get viewPadding => mediaQuery.viewPadding;
-  EdgeInsets get viewInsets => mediaQuery.viewInsets;
-
-  bool get isDarkMode => theme.brightness == Brightness.dark;
-  bool get isTablet => mediaQuery.size.shortestSide >= 600;
+  Size get screenSize => MediaQuery.of(this).size;
+  double get screenWidth => screenSize.width;
+  double get screenHeight => screenSize.height;
+  EdgeInsets get viewPadding => MediaQuery.of(this).viewPadding;
+  EdgeInsets get viewInsets => MediaQuery.of(this).viewInsets;
 
   void hideKeyboard() => FocusScope.of(this).unfocus();
 }
