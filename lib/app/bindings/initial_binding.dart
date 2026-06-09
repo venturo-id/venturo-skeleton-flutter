@@ -3,12 +3,10 @@ import 'package:venturo_skeleton/app/core/config/app_config.dart';
 import 'package:venturo_skeleton/app/core/config/flavor.dart';
 import 'package:venturo_skeleton/app/core/network/certificate_pinning.dart';
 import 'package:venturo_skeleton/app/core/network/dio_client.dart';
-import 'package:venturo_skeleton/app/data/providers/auth_provider.dart';
-import 'package:venturo_skeleton/app/data/providers/product_provider.dart';
-import 'package:venturo_skeleton/app/data/repositories/auth_repository.dart';
-import 'package:venturo_skeleton/app/data/repositories/product_repository.dart';
-import 'package:venturo_skeleton/app/data/services/secure_storage_service.dart';
-import 'package:venturo_skeleton/app/data/services/storage_service.dart';
+import 'package:venturo_skeleton/app/shared/providers/auth_provider.dart';
+import 'package:venturo_skeleton/app/shared/repositories/auth_repository.dart';
+import 'package:venturo_skeleton/app/shared/services/secure_storage_service.dart';
+import 'package:venturo_skeleton/app/shared/services/storage_service.dart';
 import 'package:venturo_skeleton/app/routes/app_routes.dart';
 
 /// Registers app-wide dependencies before the first route builds. Providers and
@@ -45,23 +43,14 @@ class InitialBinding extends Bindings {
       allowedSha256: FlavorConfig.instance.certificateSha256,
     );
 
-    // Providers (raw data sources).
+    // Shared data layer (used across modules). Module-specific repositories
+    // live next to the modules that own them (e.g. ProductsBinding).
     Get.lazyPut<AuthProvider>(() => AuthProvider(dio), fenix: true);
-    Get.lazyPut<ProductProvider>(() => ProductProvider(dio), fenix: true);
-
-    // Repositories (business-facing data API).
     Get.lazyPut<AuthRepository>(
       () => AuthRepository(
         provider: Get.find<AuthProvider>(),
         storage: storage,
         secureStorage: secureStorage,
-        config: config,
-      ),
-      fenix: true,
-    );
-    Get.lazyPut<ProductRepository>(
-      () => ProductRepository(
-        provider: Get.find<ProductProvider>(),
         config: config,
       ),
       fenix: true,

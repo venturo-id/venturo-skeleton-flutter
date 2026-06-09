@@ -18,7 +18,7 @@ lib/app/modules/<feature>/
 - File names: `snake_case.dart`. Classes: `PascalCase`. One **public** class per UI file.
 - A widget used by exactly one screen lives in that screen's `views/widgets/`.
   A widget reused by 2+ screens graduates to `lib/app/global_widgets/...`.
-- Shared, non-UI code goes in `core/` (framework-agnostic helpers) or `data/` (models, IO).
+- Shared, non-UI code goes in `core/` (framework-agnostic helpers) or `shared/` (models, IO).
 
 ## 2. Naming
 
@@ -33,7 +33,7 @@ lib/app/modules/<feature>/
 | Route constant   | `Routes.<feature>`          | `Routes.productDetail`       |
 | Rx field         | plain noun (no `rx`/`obs_`) | `final products = <…>[].obs` |
 
-## 3. Models (`data/models/`)
+## 3. Models (`shared/models/`)
 
 - Immutable (`final` fields, `const` constructor where possible).
 - Provide `fromJson` (defensive: null-safe casts with sane defaults) and `toJson` if it is cached/serialised.
@@ -47,13 +47,13 @@ factory ProductModel.fromJson(Map<String, dynamic> json) => ProductModel(
 );
 ```
 
-## 4. Providers (`data/providers/`)
+## 4. Providers (`shared/providers/` or `modules/<feature>/providers/`)
 
 - Hold a `Dio` instance. One method per endpoint. Parse JSON → model.
 - **Throw, never catch.** Errors are mapped by the repository.
 - No business logic, no storage, no mock branching.
 
-## 5. Repositories (`data/repositories/`)
+## 5. Repositories (`shared/repositories/` or `modules/<feature>/repositories/`)
 
 - Extend `BaseRepository`; return `ApiResult<T>`; **never throw**.
 - Wrap calls in `guard(() async { ... })` so any error becomes `ApiFailure(ApiException)`.

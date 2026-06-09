@@ -4,7 +4,7 @@ import 'package:venturo_skeleton/app/core/extensions/context_ext.dart';
 import 'package:venturo_skeleton/app/core/theme/app_colors.dart';
 import 'package:venturo_skeleton/app/core/theme/app_sizes.dart';
 import 'package:venturo_skeleton/app/core/utils/formatters.dart';
-import 'package:venturo_skeleton/app/data/models/select_option.dart';
+import 'package:venturo_skeleton/app/shared/models/select_option.dart';
 import 'package:venturo_skeleton/app/global_widgets/adaptive/adaptive_action_sheet.dart';
 import 'package:venturo_skeleton/app/global_widgets/adaptive/adaptive_dialog.dart';
 import 'package:venturo_skeleton/app/global_widgets/adaptive/adaptive_scaffold.dart';

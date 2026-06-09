@@ -8,4 +8,11 @@ class StorageKeys {
   static const String themeMode = 'theme_mode'; // 'light' | 'dark' | 'system'
   static const String platformOverride = 'platform_override'; // for the demo
   static const String onboardingDone = 'onboarding_done';
+
+  // Feature-gallery preferences
+  static const String themePresetId = 'theme_preset_id';
+  static const String fontFamily = 'font_family';
+  static const String fontScale = 'font_scale';
+  static const String locale = 'locale';
+  static const String biometricEnabled = 'biometric_enabled';
 }

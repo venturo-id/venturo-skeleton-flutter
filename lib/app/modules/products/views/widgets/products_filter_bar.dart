@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:venturo_skeleton/app/core/extensions/string_ext.dart';
 import 'package:venturo_skeleton/app/core/theme/app_sizes.dart';
 import 'package:venturo_skeleton/app/core/utils/formatters.dart';
-import 'package:venturo_skeleton/app/data/models/select_option.dart';
+import 'package:venturo_skeleton/app/shared/models/select_option.dart';
 import 'package:venturo_skeleton/app/global_widgets/adaptive/adaptive_icons.dart';
 import 'package:venturo_skeleton/app/global_widgets/bottom_sheets/selection_bottom_sheet.dart';
 import 'package:venturo_skeleton/app/global_widgets/inputs/search_field.dart';

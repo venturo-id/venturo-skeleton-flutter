@@ -25,43 +25,53 @@ class EmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSizes.xxl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon ?? AdaptiveIcons.empty,
-              size: AppSizes.iconXl,
-              color: AppColors.textTertiary,
-            ),
-            const SizedBox(height: AppSizes.lg),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: context.textTheme.titleMedium,
-            ),
-            if (message != null) ...[
-              const SizedBox(height: AppSizes.xs),
-              Text(
-                message!,
-                textAlign: TextAlign.center,
-                style: context.textTheme.bodySmall?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+    // Stays centered when there's room; scrolls when the parent is too short
+    // (e.g. landscape phones or constrained tab regions) so the column can't
+    // overflow.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSizes.xxl),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    icon ?? AdaptiveIcons.empty,
+                    size: AppSizes.iconXl,
+                    color: AppColors.textTertiary,
+                  ),
+                  const SizedBox(height: AppSizes.lg),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: context.textTheme.titleMedium,
+                  ),
+                  if (message != null) ...[
+                    const SizedBox(height: AppSizes.xs),
+                    Text(
+                      message!,
+                      textAlign: TextAlign.center,
+                      style: context.textTheme.bodySmall?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                  if (actionLabel != null && onAction != null) ...[
+                    const SizedBox(height: AppSizes.xl),
+                    AppButton(
+                      label: actionLabel!,
+                      onPressed: onAction,
+                      variant: AppButtonVariant.outline,
+                      expand: false,
+                    ),
+                  ],
+                ],
               ),
-            ],
-            if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: AppSizes.xl),
-              AppButton(
-                label: actionLabel!,
-                onPressed: onAction,
-                variant: AppButtonVariant.outline,
-                expand: false,
-              ),
-            ],
-          ],
+            ),
+          ),
         ),
       ),
     );

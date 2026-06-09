@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart' show DateTimeRange;
 import 'package:get/get.dart';
 import 'package:venturo_skeleton/app/core/platform/app_platform.dart';
-import 'package:venturo_skeleton/app/data/services/storage_service.dart';
+import 'package:venturo_skeleton/app/shared/services/storage_service.dart';
 
 class GalleryController extends GetxController {
   final StorageService _storage = Get.find();

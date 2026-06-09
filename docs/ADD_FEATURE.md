@@ -9,7 +9,7 @@ Follow these steps in order. Templates use an example feature **`orders`** with 
 - A new **screen** only? → steps 4–7 (controller, binding, view, route).
 - New screen **+ data**? → all steps.
 
-## 1. Model — `lib/app/data/models/order_model.dart`
+## 1. Model — `lib/app/shared/models/order_model.dart`
 
 ```dart
 class OrderModel {
@@ -36,13 +36,13 @@ static const String orders = '/orders';
 static String orderById(int id) => '/orders/$id';
 ```
 
-## 3. Provider — `lib/app/data/providers/order_provider.dart`
+## 3. Provider — `lib/app/shared/providers/order_provider.dart`
 
 ```dart
 import 'package:dio/dio.dart';
 import 'package:venturo_skeleton/app/core/constants/api_constants.dart';
-import 'package:venturo_skeleton/app/data/models/order_model.dart';
-import 'package:venturo_skeleton/app/data/models/paginated_list.dart';
+import 'package:venturo_skeleton/app/shared/models/order_model.dart';
+import 'package:venturo_skeleton/app/shared/models/paginated_list.dart';
 
 class OrderProvider {
   final Dio _dio;
@@ -60,15 +60,15 @@ class OrderProvider {
 }
 ```
 
-## 4. Repository — `lib/app/data/repositories/order_repository.dart`
+## 4. Repository — `lib/app/shared/repositories/order_repository.dart`
 
 ```dart
 import 'package:venturo_skeleton/app/core/config/app_config.dart';
 import 'package:venturo_skeleton/app/core/network/api_result.dart';
-import 'package:venturo_skeleton/app/data/models/order_model.dart';
-import 'package:venturo_skeleton/app/data/models/paginated_list.dart';
-import 'package:venturo_skeleton/app/data/providers/order_provider.dart';
-import 'package:venturo_skeleton/app/data/repositories/base_repository.dart';
+import 'package:venturo_skeleton/app/shared/models/order_model.dart';
+import 'package:venturo_skeleton/app/shared/models/paginated_list.dart';
+import 'package:venturo_skeleton/app/shared/providers/order_provider.dart';
+import 'package:venturo_skeleton/app/shared/repositories/base_repository.dart';
 
 class OrderRepository extends BaseRepository {
   final OrderProvider _provider;
@@ -104,8 +104,8 @@ Get.lazyPut<OrderRepository>(
 ```dart
 import 'package:get/get.dart';
 import 'package:venturo_skeleton/app/core/base/base_controller.dart';
-import 'package:venturo_skeleton/app/data/models/order_model.dart';
-import 'package:venturo_skeleton/app/data/repositories/order_repository.dart';
+import 'package:venturo_skeleton/app/shared/models/order_model.dart';
+import 'package:venturo_skeleton/app/shared/repositories/order_repository.dart';
 
 class OrdersController extends BaseController {
   final OrderRepository _repository = Get.find();

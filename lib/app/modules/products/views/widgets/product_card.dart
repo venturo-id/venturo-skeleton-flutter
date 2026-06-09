@@ -4,7 +4,7 @@ import 'package:venturo_skeleton/app/core/extensions/string_ext.dart';
 import 'package:venturo_skeleton/app/core/theme/app_colors.dart';
 import 'package:venturo_skeleton/app/core/theme/app_sizes.dart';
 import 'package:venturo_skeleton/app/core/utils/formatters.dart';
-import 'package:venturo_skeleton/app/data/models/product_model.dart';
+import 'package:venturo_skeleton/app/shared/models/product_model.dart';
 import 'package:venturo_skeleton/app/global_widgets/adaptive/adaptive_icons.dart';
 import 'package:venturo_skeleton/app/global_widgets/images/app_network_image.dart';
 import 'package:venturo_skeleton/app/global_widgets/layout/app_card.dart';

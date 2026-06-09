@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:venturo_skeleton/app/data/repositories/auth_repository.dart';
+import 'package:venturo_skeleton/app/shared/repositories/auth_repository.dart';
 import 'package:venturo_skeleton/app/routes/app_routes.dart';
 
 class SplashController extends GetxController {

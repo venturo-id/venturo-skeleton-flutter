@@ -11,13 +11,16 @@ import 'package:venturo_skeleton/app/core/config/app_config.dart';
 import 'package:venturo_skeleton/app/core/config/flavor.dart';
 import 'package:venturo_skeleton/app/core/platform/app_platform.dart';
 import 'package:venturo_skeleton/app/core/utils/logger.dart';
-import 'package:venturo_skeleton/app/data/services/analytics_service.dart';
-import 'package:venturo_skeleton/app/data/services/connectivity_service.dart';
-import 'package:venturo_skeleton/app/data/services/crash_reporting_service.dart';
-import 'package:venturo_skeleton/app/data/services/haptic_service.dart';
-import 'package:venturo_skeleton/app/data/services/permission_service.dart';
-import 'package:venturo_skeleton/app/data/services/storage_service.dart';
-import 'package:venturo_skeleton/app/data/services/secure_storage_service.dart';
+import 'package:venturo_skeleton/app/shared/services/analytics_service.dart';
+import 'package:venturo_skeleton/app/shared/services/connectivity_service.dart';
+import 'package:venturo_skeleton/app/shared/services/crash_reporting_service.dart';
+import 'package:venturo_skeleton/app/shared/services/haptic_service.dart';
+import 'package:venturo_skeleton/app/shared/services/locale_service.dart';
+import 'package:venturo_skeleton/app/shared/services/permission_service.dart';
+import 'package:venturo_skeleton/app/shared/services/storage_service.dart';
+import 'package:venturo_skeleton/app/shared/services/secure_storage_service.dart';
+import 'package:venturo_skeleton/app/shared/services/theme_preset_service.dart';
+import 'package:venturo_skeleton/app/shared/services/typography_service.dart';
 import 'package:venturo_skeleton/firebase_options.dart';
 
 /// Shared startup for every flavor. The thin `lib/main_<flavor>.dart` entry
@@ -38,12 +41,18 @@ Future<void> bootstrap(Flavor flavor) async {
       AppConfig.init(flavor);
 
       await GetStorage.init();
+      final box = GetStorage();
 
       // Services that MUST be ready before runApp (theme, platform, tokens).
-      final storage = Get.put(StorageService(GetStorage()), permanent: true);
+      final storage = Get.put(StorageService(box), permanent: true);
       final secureStorage = Get.put(SecureStorageService(), permanent: true);
       await secureStorage.init();
       AppPlatform.override = storage.platformOverride;
+
+      // User-tunable theme, typography, locale — read in VenturoApp via Obx.
+      Get.put(ThemePresetService(box), permanent: true);
+      Get.put(TypographyService(box), permanent: true);
+      Get.put(LocaleService(box), permanent: true);
 
       // Connectivity, permissions, haptics — app-wide, permanent.
       final connectivity = Get.put(ConnectivityService(), permanent: true);

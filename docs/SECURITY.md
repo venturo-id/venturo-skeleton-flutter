@@ -56,7 +56,7 @@ credentials (private API signing keys, third-party server secrets) must stay
 
 ## 2. Secrets at runtime (`SecureStorageService`)
 
-Use `lib/app/data/services/secure_storage_service.dart` for anything sensitive
+Use `lib/app/shared/services/secure_storage_service.dart` for anything sensitive
 that you persist at runtime — primarily **auth tokens**. It is backed by the
 **iOS Keychain** and Android **EncryptedSharedPreferences/Keystore**.
 

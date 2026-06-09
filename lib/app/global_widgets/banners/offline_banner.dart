@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:venturo_skeleton/app/core/theme/app_colors.dart';
 import 'package:venturo_skeleton/app/core/theme/app_sizes.dart';
 import 'package:venturo_skeleton/app/core/values/app_strings.dart';
-import 'package:venturo_skeleton/app/data/services/connectivity_service.dart';
+import 'package:venturo_skeleton/app/shared/services/connectivity_service.dart';
 
 /// Wraps [child] and slides a warning strip in from the top whenever the device
 /// has no active internet connection. The strip hides automatically when

@@ -7,4 +7,24 @@ abstract class Routes {
   static const String login = '/login';
   static const String home = '/home';
   static const String productDetail = '/product-detail';
+
+  // ---- Feature gallery (17 demos) ----
+  static const String featureGallery = '/feature-gallery';
+  static const String colorPalette = '/feature/color-palette';
+  static const String dynamicFont = '/feature/dynamic-font';
+  static const String i18n = '/feature/i18n';
+  static const String socialAuth = '/feature/social-auth';
+  static const String fieldValidation = '/feature/field-validation';
+  static const String imageUpload = '/feature/image-upload';
+  static const String multiFileUpload = '/feature/multi-file-upload';
+  static const String mediaPlayer = '/feature/media-player';
+  static const String selectSearch = '/feature/select-search';
+  static const String loadmore = '/feature/loadmore';
+  static const String webview = '/feature/webview';
+  static const String security = '/feature/security';
+  static const String imageCrop = '/feature/image-crop';
+  static const String floatingActionButton = '/feature/floating-action-button';
+  static const String swipeActions = '/feature/swipe-actions';
+  static const String chart = '/feature/chart';
+  static const String iconPicker = '/feature/icon-picker';
 }

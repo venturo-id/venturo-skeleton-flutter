@@ -162,7 +162,7 @@ Then `flutter pub get`.
 
 ## 6. How it's wired in this app
 
-- **Services** (`lib/app/data/services/`):
+- **Services** (`lib/app/shared/services/`):
   - `AnalyticsService` wraps `FirebaseAnalytics`.
   - `CrashReportingService` wraps `FirebaseCrashlytics`.
   - Both are permanent `GetxService`s registered in `InitialBinding`, constructed

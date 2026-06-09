@@ -3,9 +3,9 @@ import 'package:get/get.dart';
 import 'package:venturo_skeleton/app/core/base/base_controller.dart';
 import 'package:venturo_skeleton/app/core/extensions/date_ext.dart';
 import 'package:venturo_skeleton/app/core/network/api_result.dart';
-import 'package:venturo_skeleton/app/data/models/paginated_list.dart';
-import 'package:venturo_skeleton/app/data/models/product_model.dart';
-import 'package:venturo_skeleton/app/data/repositories/product_repository.dart';
+import 'package:venturo_skeleton/app/shared/models/paginated_list.dart';
+import 'package:venturo_skeleton/app/shared/models/product_model.dart';
+import 'package:venturo_skeleton/app/modules/products/repositories/product_repository.dart';
 import 'package:venturo_skeleton/app/global_widgets/feedback/app_snackbar.dart';
 
 class ProductsController extends BaseController {

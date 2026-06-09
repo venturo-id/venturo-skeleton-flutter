@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart' show ThemeMode;
 import 'package:get/get.dart';
 import 'package:venturo_skeleton/app/core/base/base_controller.dart';
-import 'package:venturo_skeleton/app/data/models/user_model.dart';
-import 'package:venturo_skeleton/app/data/repositories/auth_repository.dart';
-import 'package:venturo_skeleton/app/data/services/storage_service.dart';
+import 'package:venturo_skeleton/app/shared/models/user_model.dart';
+import 'package:venturo_skeleton/app/shared/repositories/auth_repository.dart';
+import 'package:venturo_skeleton/app/shared/services/storage_service.dart';
 import 'package:venturo_skeleton/app/routes/app_routes.dart';
 
 class ProfileController extends BaseController {

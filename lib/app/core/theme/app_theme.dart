@@ -5,14 +5,22 @@ import 'package:venturo_skeleton/app/core/theme/app_typography.dart';
 
 /// Material themes for light & dark mode. The adaptive layer reads these tokens
 /// so Cupertino widgets stay visually consistent with Material ones.
+///
+/// The [light] / [dark] factories take optional overrides so the Color Palette
+/// and Dynamic Font demos can rebuild the theme at runtime via Get.changeTheme.
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get light {
-    final colorScheme = const ColorScheme.light(
-      primary: AppColors.primary,
+  static ThemeData light({
+    Color primary = AppColors.primary,
+    Color secondary = AppColors.secondary,
+    String? fontFamily,
+    double fontScale = 1.0,
+  }) {
+    final colorScheme = ColorScheme.light(
+      primary: primary,
       onPrimary: AppColors.white,
-      secondary: AppColors.secondary,
+      secondary: secondary,
       onSecondary: AppColors.white,
       error: AppColors.danger,
       onError: AppColors.white,
@@ -23,12 +31,14 @@ class AppTheme {
     final textTheme = AppTypography.textTheme(
       primary: AppColors.textPrimary,
       secondary: AppColors.textSecondary,
+      scale: fontScale,
     );
 
     return _base(
       brightness: Brightness.light,
       colorScheme: colorScheme,
       textTheme: textTheme,
+      fontFamily: fontFamily,
       scaffoldBackground: AppColors.background,
       surface: AppColors.surface,
       border: AppColors.border,
@@ -37,11 +47,16 @@ class AppTheme {
     );
   }
 
-  static ThemeData get dark {
-    final colorScheme = const ColorScheme.dark(
-      primary: AppColors.primary,
+  static ThemeData dark({
+    Color primary = AppColors.primary,
+    Color secondary = AppColors.secondary,
+    String? fontFamily,
+    double fontScale = 1.0,
+  }) {
+    final colorScheme = ColorScheme.dark(
+      primary: primary,
       onPrimary: AppColors.white,
-      secondary: AppColors.secondary,
+      secondary: secondary,
       onSecondary: AppColors.white,
       error: AppColors.danger,
       onError: AppColors.white,
@@ -52,12 +67,14 @@ class AppTheme {
     final textTheme = AppTypography.textTheme(
       primary: AppColors.textPrimaryDark,
       secondary: AppColors.textSecondaryDark,
+      scale: fontScale,
     );
 
     return _base(
       brightness: Brightness.dark,
       colorScheme: colorScheme,
       textTheme: textTheme,
+      fontFamily: fontFamily,
       scaffoldBackground: AppColors.backgroundDark,
       surface: AppColors.surfaceDark,
       border: AppColors.borderDark,
@@ -70,6 +87,7 @@ class AppTheme {
     required Brightness brightness,
     required ColorScheme colorScheme,
     required TextTheme textTheme,
+    required String? fontFamily,
     required Color scaffoldBackground,
     required Color surface,
     required Color border,
@@ -87,7 +105,7 @@ class AppTheme {
       brightness: brightness,
       colorScheme: colorScheme,
       textTheme: textTheme,
-      fontFamily: AppTypography.fontFamily,
+      fontFamily: fontFamily ?? AppTypography.fontFamily,
       scaffoldBackgroundColor: scaffoldBackground,
       dividerColor: divider,
       splashFactory: InkRipple.splashFactory,
@@ -139,8 +157,8 @@ class AppTheme {
         iconColor: colorScheme.onSurface,
         contentPadding: const EdgeInsets.symmetric(horizontal: AppSizes.lg),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.primary,
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: colorScheme.primary,
       ),
     );
   }

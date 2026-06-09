@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:venturo_skeleton/app/core/base/base_controller.dart';
-import 'package:venturo_skeleton/app/data/repositories/auth_repository.dart';
+import 'package:venturo_skeleton/app/shared/repositories/auth_repository.dart';
 import 'package:venturo_skeleton/app/global_widgets/feedback/app_snackbar.dart';
 import 'package:venturo_skeleton/app/routes/app_routes.dart';
 
