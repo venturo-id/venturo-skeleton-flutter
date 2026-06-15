@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:venturo_skeleton/app/global_widgets/adaptive/adaptive_bottom_nav.dart';
 import 'package:venturo_skeleton/app/global_widgets/adaptive/adaptive_icons.dart';
-import 'package:venturo_skeleton/app/modules/components_gallery/views/gallery_view.dart';
 import 'package:venturo_skeleton/app/modules/feature_gallery/bindings/feature_gallery_binding.dart';
 import 'package:venturo_skeleton/app/modules/feature_gallery/views/feature_gallery_view.dart';
 import 'package:venturo_skeleton/app/modules/home/controllers/home_controller.dart';
@@ -14,7 +13,6 @@ class HomeView extends GetView<HomeController> {
 
   static const List<Widget> _tabs = [
     ProductsView(),
-    GalleryView(),
     _FeatureGalleryTab(),
     ProfileView(),
   ];
@@ -29,7 +27,6 @@ class HomeView extends GetView<HomeController> {
           onTap: controller.changeTab,
           items: [
             AdaptiveNavItem(icon: AdaptiveIcons.bag, label: 'Products'),
-            AdaptiveNavItem(icon: AdaptiveIcons.grid, label: 'Components'),
             const AdaptiveNavItem(
               icon: Icons.auto_awesome_outlined,
               label: 'Features',

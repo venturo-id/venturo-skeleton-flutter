@@ -72,15 +72,21 @@ dependencies:
   chewie: ^1.8.5
   webview_flutter: ^4.10.0
 
-  # Drag-and-drop (receive iOS screenshot / Android drag payloads)
-  super_drag_and_drop: ^0.9.1
-
   # Swipeable list actions + vibration feedback
   flutter_slidable: ^3.1.1
   vibration: ^2.0.0
 
+  # QR code generator
+  qr_flutter: ^4.1.0
+
+  # Camera-based QR/barcode scanner
+  mobile_scanner: ^5.2.3
+
   # Charts
   fl_chart: ^0.69.2
+
+  # Shorebird — runtime patch checking (in-app OTA update)
+  shorebird_code_push: ^1.1.5
 
 dev_dependencies:
   flutter_test:
@@ -101,6 +107,8 @@ flutter_native_splash:
     color_dark: '#2563EB'
 
 flutter:
+  assets:
+    - shorebird.yaml
   uses-material-design: true
 
   # Mock data lives in Dart (lib/app/data/mock/) for type-safety — no asset

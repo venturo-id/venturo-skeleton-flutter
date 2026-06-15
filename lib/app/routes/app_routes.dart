@@ -8,8 +8,9 @@ abstract class Routes {
   static const String home = '/home';
   static const String productDetail = '/product-detail';
 
-  // ---- Feature gallery (17 demos) ----
+  // ---- Feature gallery ----
   static const String featureGallery = '/feature-gallery';
+  static const String componentsGallery = '/feature/components';
   static const String colorPalette = '/feature/color-palette';
   static const String dynamicFont = '/feature/dynamic-font';
   static const String i18n = '/feature/i18n';
@@ -27,4 +28,6 @@ abstract class Routes {
   static const String swipeActions = '/feature/swipe-actions';
   static const String chart = '/feature/chart';
   static const String iconPicker = '/feature/icon-picker';
+  static const String cachedImage = '/feature/cached-image';
+  static const String qrCode = '/feature/qr-code';
 }

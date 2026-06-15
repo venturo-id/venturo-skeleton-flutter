@@ -21,6 +21,7 @@ import 'package:venturo_skeleton/app/shared/services/storage_service.dart';
 import 'package:venturo_skeleton/app/shared/services/secure_storage_service.dart';
 import 'package:venturo_skeleton/app/shared/services/theme_preset_service.dart';
 import 'package:venturo_skeleton/app/shared/services/typography_service.dart';
+import 'package:venturo_skeleton/app/shared/services/update_service.dart';
 import 'package:venturo_skeleton/firebase_options.dart';
 
 /// Shared startup for every flavor. The thin `lib/main_<flavor>.dart` entry
@@ -94,6 +95,9 @@ Future<void> bootstrap(Flavor flavor) async {
           return true;
         };
       }
+
+      // OTA update checker — no-ops in debug / non-Shorebird builds.
+      Get.put(UpdateService(), permanent: true);
 
       runApp(const VenturoApp());
     },

@@ -9,6 +9,12 @@ class FeatureCatalog {
 
   static const List<FeatureEntry> entries = [
     FeatureEntry(
+      title: 'UI Components',
+      description: 'Buttons, inputs, pickers, dialogs, snackbars, and adaptive widgets.',
+      icon: Icons.widgets_outlined,
+      route: Routes.componentsGallery,
+    ),
+    FeatureEntry(
       title: 'Color palette',
       description: 'Switch between brand color presets at runtime.',
       icon: Icons.color_lens_outlined,
@@ -109,6 +115,18 @@ class FeatureCatalog {
       description: 'Grid of Material icons with search and recent.',
       icon: Icons.emoji_emotions_outlined,
       route: Routes.iconPicker,
+    ),
+    FeatureEntry(
+      title: 'Cached image',
+      description: 'Disk-cached network images with shimmer + error fallback.',
+      icon: Icons.image_outlined,
+      route: Routes.cachedImage,
+    ),
+    FeatureEntry(
+      title: 'QR code',
+      description: 'Generate QR codes and scan them with the camera.',
+      icon: Icons.qr_code_2_outlined,
+      route: Routes.qrCode,
     ),
   ];
 }

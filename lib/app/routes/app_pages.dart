@@ -1,8 +1,12 @@
 import 'package:get/get.dart';
 import 'package:venturo_skeleton/app/modules/auth/login/bindings/login_binding.dart';
 import 'package:venturo_skeleton/app/modules/auth/login/views/login_view.dart';
+import 'package:venturo_skeleton/app/modules/components_gallery/bindings/gallery_binding.dart';
+import 'package:venturo_skeleton/app/modules/components_gallery/views/gallery_view.dart';
 import 'package:venturo_skeleton/app/modules/feature_gallery/bindings/feature_gallery_binding.dart';
 import 'package:venturo_skeleton/app/modules/feature_gallery/views/feature_gallery_view.dart';
+import 'package:venturo_skeleton/app/modules/gallery_features/cached_image/bindings/cached_image_binding.dart';
+import 'package:venturo_skeleton/app/modules/gallery_features/cached_image/views/cached_image_view.dart';
 import 'package:venturo_skeleton/app/modules/gallery_features/chart/bindings/chart_binding.dart';
 import 'package:venturo_skeleton/app/modules/gallery_features/chart/views/chart_view.dart';
 import 'package:venturo_skeleton/app/modules/gallery_features/color_palette/bindings/color_palette_binding.dart';
@@ -27,6 +31,8 @@ import 'package:venturo_skeleton/app/modules/gallery_features/media_player/bindi
 import 'package:venturo_skeleton/app/modules/gallery_features/media_player/views/media_player_view.dart';
 import 'package:venturo_skeleton/app/modules/gallery_features/multi_file_upload/bindings/multi_file_upload_binding.dart';
 import 'package:venturo_skeleton/app/modules/gallery_features/multi_file_upload/views/multi_file_upload_view.dart';
+import 'package:venturo_skeleton/app/modules/gallery_features/qr_code/bindings/qr_code_binding.dart';
+import 'package:venturo_skeleton/app/modules/gallery_features/qr_code/views/qr_code_view.dart';
 import 'package:venturo_skeleton/app/modules/gallery_features/security/bindings/security_binding.dart';
 import 'package:venturo_skeleton/app/modules/gallery_features/security/views/security_view.dart';
 import 'package:venturo_skeleton/app/modules/gallery_features/select_search/bindings/select_search_binding.dart';
@@ -76,6 +82,11 @@ class AppPages {
     ),
 
     // ---- Feature gallery ----
+    GetPage(
+      name: Routes.componentsGallery,
+      page: () => const GalleryView(),
+      binding: GalleryBinding(),
+    ),
     GetPage(
       name: Routes.featureGallery,
       page: () => const FeatureGalleryView(),
@@ -165,6 +176,16 @@ class AppPages {
       name: Routes.iconPicker,
       page: () => const IconPickerView(),
       binding: IconPickerBinding(),
+    ),
+    GetPage(
+      name: Routes.cachedImage,
+      page: () => const CachedImageView(),
+      binding: CachedImageBinding(),
+    ),
+    GetPage(
+      name: Routes.qrCode,
+      page: () => const QrCodeView(),
+      binding: QrCodeBinding(),
     ),
   ];
 }

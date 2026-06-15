@@ -11,6 +11,7 @@ inside the patterns below. Full details live in `docs/` — read them before lar
 - `docs/ADAPTIVE_UI.md` — how the native look works and how to extend it.
 - `docs/FLAVORS.md` — dev/staging/prod flavors, entry points, native config.
 - `docs/FIREBASE.md` — Analytics + Crashlytics setup (per flavor).
+- `docs/SHOREBIRD.md` — Shorebird code push (OTA) per flavor.
 - `docs/SECURITY.md` — secrets, secure storage, obfuscation, signing, pinning.
 
 ## The layers (never skip a layer)

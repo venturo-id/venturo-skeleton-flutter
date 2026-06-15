@@ -16,10 +16,20 @@ android {
 
     defaultConfig {
         applicationId = "com.venturo.skeleton"
-        minSdk = flutter.minSdkVersion
+        // 23 = Android 6.0 — required floor for flutter_secure_storage,
+        // local_auth, and 16KB page-size alignment guarantees.
+        minSdk = maxOf(flutter.minSdkVersion, 23)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    // 16KB page-size: keep native libraries uncompressed so AGP aligns them
+    // on a 16KB boundary inside the APK.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }
 
     flavorDimensions += "env"

@@ -84,18 +84,16 @@ class FloatingActionButtonView extends GetView<FloatingActionButtonController> {
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
               ),
               const Gap(AppSizes.lg),
-              Obx(() => _SpeedDial(controller: controller)),
+              _SpeedDial(controller: controller),
               const Gap(AppSizes.xxxl),
             ],
           ),
         ),
       ),
-      floatingActionButton: Obx(
-        () => FloatingActionButton(
-          heroTag: 'primary',
-          onPressed: controller.increment,
-          child: const Icon(Icons.add),
-        ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'primary',
+        onPressed: controller.increment,
+        child: const Icon(Icons.add),
       ),
     );
   }
@@ -142,111 +140,127 @@ class _SpeedDial extends StatelessWidget {
 
   const _SpeedDial({required this.controller});
 
+  static const _items = <_DialItem>[
+    _DialItem(icon: Icons.camera_alt, label: 'Camera'),
+    _DialItem(icon: Icons.image, label: 'Image'),
+    _DialItem(icon: Icons.attach_file, label: 'File'),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    final open = controller.speedDialOpen.value;
-    return SizedBox(
-      height: open ? 220 : 72,
-      child: Stack(
-        alignment: Alignment.bottomCenter,
-        children: [
-          AnimatedOpacity(
-            opacity: open ? 1 : 0,
-            duration: const Duration(milliseconds: 200),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
+    return Obx(() {
+      final open = controller.speedDialOpen.value;
+      // One animated value drives every child — scale, slide, and fade move
+      // together so nothing snaps. Reverse curve on close gives a tight pop-in.
+      return TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: open ? 1 : 0),
+        duration: const Duration(milliseconds: 260),
+        curve: open ? Curves.easeOutBack : Curves.easeInCubic,
+        builder: (context, t, child) {
+          return SizedBox(
+            // Reserve enough room for the fully-expanded stack so layout never
+            // snaps. Height stays constant; children fade/translate in place.
+            height: 240,
+            child: Stack(
+              alignment: Alignment.bottomCenter,
               children: [
-                _MiniDialButton(
-                  icon: Icons.camera_alt,
-                  label: 'Camera',
-                  offsetIndex: 3,
-                  visible: open,
-                  onPressed: () => AppSnackbar.info('Camera selected'),
+                for (int i = 0; i < _items.length; i++)
+                  _MiniDialButton(
+                    item: _items[i],
+                    progress: t,
+                    indexFromBottom: _items.length - i,
+                    onPressed: () =>
+                        AppSnackbar.info('${_items[i].label} selected'),
+                  ),
+                FloatingActionButton(
+                  heroTag: 'speed_dial_main',
+                  onPressed: controller.toggleSpeedDial,
+                  backgroundColor: AppColors.primary,
+                  child: Transform.rotate(
+                    angle: t * 0.785, // 45°
+                    child: const Icon(Icons.add, color: AppColors.white),
+                  ),
                 ),
-                const Gap(AppSizes.sm),
-                _MiniDialButton(
-                  icon: Icons.image,
-                  label: 'Image',
-                  offsetIndex: 2,
-                  visible: open,
-                  onPressed: () => AppSnackbar.info('Image selected'),
-                ),
-                const Gap(AppSizes.sm),
-                _MiniDialButton(
-                  icon: Icons.attach_file,
-                  label: 'File',
-                  offsetIndex: 1,
-                  visible: open,
-                  onPressed: () => AppSnackbar.info('File selected'),
-                ),
-                const Gap(AppSizes.sm),
               ],
             ),
-          ),
-          FloatingActionButton(
-            heroTag: 'speed_dial_main',
-            onPressed: controller.toggleSpeedDial,
-            backgroundColor: AppColors.primary,
-            child: AnimatedRotation(
-              turns: open ? 0.125 : 0,
-              duration: const Duration(milliseconds: 200),
-              child: const Icon(Icons.add, color: AppColors.white),
-            ),
-          ),
-        ],
-      ),
-    );
+          );
+        },
+      );
+    });
   }
 }
 
-class _MiniDialButton extends StatelessWidget {
+class _DialItem {
   final IconData icon;
   final String label;
-  final int offsetIndex;
-  final bool visible;
+  const _DialItem({required this.icon, required this.label});
+}
+
+class _MiniDialButton extends StatelessWidget {
+  final _DialItem item;
+  final double progress;
+  final int indexFromBottom;
   final VoidCallback onPressed;
 
   const _MiniDialButton({
-    required this.icon,
-    required this.label,
-    required this.offsetIndex,
-    required this.visible,
+    required this.item,
+    required this.progress,
+    required this.indexFromBottom,
     required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedOpacity(
-      opacity: visible ? 1 : 0,
-      duration: Duration(milliseconds: 150 + offsetIndex * 40),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Material(
-            color: AppColors.surface,
-            elevation: 1,
-            borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSizes.sm,
-                vertical: AppSizes.xs,
-              ),
-              child: Text(
-                label,
-                style: const TextStyle(fontSize: 12),
-              ),
+    // Each row's resting position is ~52px above the previous one. Multiply by
+    // (1 - progress) so they slide down into the main FAB when closing.
+    const rowSpacing = 56.0;
+    final restingOffset = indexFromBottom * rowSpacing;
+    final dy = restingOffset * progress;
+    // Stagger fade so the top row finishes last on open and first on close.
+    final fade = ((progress * (indexFromBottom + 1)) - indexFromBottom * 0.25)
+        .clamp(0.0, 1.0);
+
+    return IgnorePointer(
+      ignoring: progress < 0.5,
+      child: Transform.translate(
+        offset: Offset(0, -dy),
+        child: Opacity(
+          opacity: fade,
+          child: Transform.scale(
+            scale: 0.6 + 0.4 * fade,
+            alignment: Alignment.centerRight,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Material(
+                  color: AppColors.surface,
+                  elevation: 1,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSizes.sm,
+                      vertical: AppSizes.xs,
+                    ),
+                    child: Text(
+                      item.label,
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ),
+                ),
+                const Gap(AppSizes.sm),
+                FloatingActionButton.small(
+                  heroTag: 'dial_${item.label}',
+                  onPressed: onPressed,
+                  backgroundColor: AppColors.surface,
+                  foregroundColor: AppColors.primary,
+                  elevation: 2,
+                  child: Icon(item.icon, size: AppSizes.iconSm),
+                ),
+              ],
             ),
           ),
-          const Gap(AppSizes.sm),
-          FloatingActionButton.small(
-            heroTag: 'dial_$label',
-            onPressed: onPressed,
-            backgroundColor: AppColors.surface,
-            foregroundColor: AppColors.primary,
-            elevation: 2,
-            child: Icon(icon, size: AppSizes.iconSm),
-          ),
-        ],
+        ),
       ),
     );
   }

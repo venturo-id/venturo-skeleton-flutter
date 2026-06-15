@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:venturo_skeleton/app/modules/components_gallery/controllers/gallery_controller.dart';
 import 'package:venturo_skeleton/app/modules/home/controllers/home_controller.dart';
 import 'package:venturo_skeleton/app/modules/products/bindings/products_binding.dart';
 import 'package:venturo_skeleton/app/modules/profile/controllers/profile_controller.dart';
@@ -14,7 +13,6 @@ class HomeBinding extends Bindings {
   void dependencies() {
     Get.lazyPut<HomeController>(() => HomeController());
     ProductsBinding().dependencies();
-    Get.lazyPut<GalleryController>(() => GalleryController());
     Get.lazyPut<ProfileController>(() => ProfileController());
   }
 }

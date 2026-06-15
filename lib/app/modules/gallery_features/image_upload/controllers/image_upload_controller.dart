@@ -5,7 +5,6 @@ import 'package:venturo_skeleton/app/global_widgets/feedback/app_snackbar.dart';
 
 class ImageUploadController extends BaseController {
   final Rxn<String> imagePath = Rxn<String>();
-  final RxBool dropHover = false.obs;
 
   final _picker = ImagePicker();
 
@@ -33,13 +32,7 @@ class ImageUploadController extends BaseController {
     }
   }
 
-  void setDroppedFile(String path) {
-    imagePath.value = path;
-    AppSnackbar.success('Image dropped successfully');
-  }
-
   void clear() {
     imagePath.value = null;
-    dropHover.value = false;
   }
 }
