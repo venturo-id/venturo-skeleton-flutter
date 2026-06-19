@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyAAQFANV6tfKVBtXctS5terE-8y3CNVdnU</string>
+	<key>GCM_SENDER_ID</key>
+	<string>821500928045</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.venturo.skeleton.dev</string>
+	<key>PROJECT_ID</key>
+	<string>venturo-skeleton</string>
+	<key>STORAGE_BUCKET</key>
+	<string>venturo-skeleton.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:821500928045:ios:5eccfc3903c6e8fbddd8a4</string>
+</dict>
+</plist>

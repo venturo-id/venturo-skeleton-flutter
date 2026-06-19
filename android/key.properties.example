@@ -1,0 +1,4 @@
+storePassword=venturo
+keyPassword=venturo
+keyAlias=upload
+storeFile=/absolute/path/to/upload-keystore.jks

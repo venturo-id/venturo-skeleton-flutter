@@ -23,6 +23,8 @@ import 'package:venturo_skeleton/app/shared/services/theme_preset_service.dart';
 import 'package:venturo_skeleton/app/shared/services/typography_service.dart';
 import 'package:venturo_skeleton/app/shared/services/update_service.dart';
 import 'package:venturo_skeleton/firebase_options.dart';
+import 'package:venturo_skeleton/firebase_options_dev.dart';
+import 'package:venturo_skeleton/firebase_options_staging.dart';
 
 /// Shared startup for every flavor. The thin `lib/main_<flavor>.dart` entry
 /// points just call `bootstrap(Flavor.x)`. This:
@@ -66,9 +68,12 @@ Future<void> bootstrap(Flavor flavor) async {
       var firebaseReady = false;
       if (FlavorConfig.instance.enableFirebase) {
         try {
-          await Firebase.initializeApp(
-            options: DefaultFirebaseOptions.currentPlatform,
-          );
+          final options = switch (FlavorConfig.instance.flavor) {
+            Flavor.dev => DefaultFirebaseOptionsDev.currentPlatform,
+            Flavor.staging => DefaultFirebaseOptionsStaging.currentPlatform,
+            Flavor.prod => DefaultFirebaseOptions.currentPlatform,
+          };
+          await Firebase.initializeApp(options: options);
           firebaseReady = true;
         } catch (e, s) {
           AppLogger.w('Firebase init skipped: $e');

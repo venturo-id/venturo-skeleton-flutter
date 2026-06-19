@@ -69,6 +69,11 @@ ios/Runner/GeneratedPluginRegistrant.*
 **/Podfile.lock
 *.xcuserstate
 **/xcuserdata/
+# Xcode archive export artifacts (IPA, logs, plists)
+ios/*.xcarchive/
+ios/prod */
+ios/staging */
+ios/dev */
 
 # ======================================================================
 # SECURITY — never commit secrets, keystores, or signing config
