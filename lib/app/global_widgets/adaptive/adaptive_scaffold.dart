@@ -107,12 +107,18 @@ class AdaptiveScaffold extends StatelessWidget {
       );
     }
 
+    // CupertinoPageScaffold does not inject a Material ancestor (unlike Scaffold),
+    // so Material widgets (InkWell, TextField, Slider, etc.) inside the body
+    // would throw "No Material widget found". Wrapping in transparent Material
+    // fixes this without affecting appearance.
+    content = Material(color: Colors.transparent, child: content);
+
     return CupertinoPageScaffold(
       backgroundColor: bg,
       navigationBar: navBar,
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       child: useSafeArea
-          ? SafeArea(top: navBar == null, child: content)
+          ? SafeArea(child: content)
           : content,
     );
   }
