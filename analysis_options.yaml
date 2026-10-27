@@ -7,7 +7,11 @@ analyzer:
     - "build/**"
   errors:
     # Using print() in app code is almost always a mistake — use AppLogger.
-    avoid_print: warning
+    avoid_print: error
+    # BuildContext used after an await without a `mounted` check.
+    use_build_context_synchronously: error
+    # unawaited_futures stays an info: older files still have a few hits.
+    # scripts/check-analyze.sh fails on any info in a file the branch changes.
 
 linter:
   rules:
@@ -28,6 +32,9 @@ linter:
     cancel_subscriptions: true
     close_sinks: true
     throw_in_finally: true
+    # A Future that is neither awaited nor wrapped in unawaited() loses its error.
+    unawaited_futures: true
+    use_build_context_synchronously: true
 
     # --- Project conventions (see docs/PATTERNS.md) ---
     # Keep widgets and controllers in their own files.

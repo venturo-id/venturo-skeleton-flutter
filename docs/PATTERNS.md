@@ -205,7 +205,8 @@ Obx(() => AppStateView(
 
 ## 15. Lints / style
 
-- `flutter analyze` must be clean. Single quotes, trailing commas, `const` constructors, package imports (`package:venturo_skeleton/...`).
+- `make analyze` must pass (errors and warnings anywhere; lint infos in every file you
+  change). Changed Dart files are `dart format`-ed (`make format-check`). Single quotes, trailing commas, `const` constructors, package imports (`package:venturo_skeleton/...`).
 - Return types are explicit. Comments explain WHY, sparingly.
 
 ---
@@ -219,4 +220,5 @@ Obx(() => AppStateView(
 - [ ] Screen uses `AdaptiveScaffold`; UI reuses `global_widgets`; platform via `AppPlatform`.
 - [ ] No magic colors/sizes/strings/URLs. Route + binding registered in `AppPages`.
 - [ ] Controllers dispose controllers/timers in `onClose`. `Obx` wraps the smallest subtree.
-- [ ] `flutter analyze` passes.
+- [ ] `make check BASE=origin/<target-branch>` passes (analyze, format, test, Kinerja
+      thresholds, CHANGELOG, `docs/api/` sync).

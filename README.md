@@ -51,6 +51,9 @@ cp env/dev.json.example env/dev.json
 fvm flutter run --flavor dev -t lib/main_dev.dart --dart-define-from-file=env/dev.json
 # `fvm flutter run` with no -t defaults to the dev flavor.
 # For offline mock data, set "USE_MOCK": true inside env/dev.json.
+
+# 6) Install the git hook (commit message format of the Kinerja review).
+make hooks            # or: git config core.hooksPath .githooks
 ```
 
 > Flavors need native product-flavor config in `android/`/`ios/` (added after
@@ -65,6 +68,32 @@ The login screen is pre-filled with:
 username: emilys
 password: emilyspass
 ```
+
+## Checks (same as CI)
+
+`make check BASE=origin/<target-branch>` runs what CI runs on every pull request to
+`production`:
+
+| Target | What it does |
+|---|---|
+| `make get` | `flutter pub get` |
+| `make analyze` | `flutter analyze`; errors/warnings fail anywhere, infos only in files the branch changes (writes a placeholder `lib/firebase_options.dart` when the real one is absent) |
+| `make format-check` | `dart format --set-exit-if-changed` on the changed Dart files (`make format` formats `lib` and `test`) |
+| `make test` | `flutter test` |
+| `make thresholds` | Kinerja structural thresholds (function 50 lines, complexity 10, nesting 4, parameters 5, file 800 / widget 300, magic values) on the changed Dart lines, via `thresholds.py` of the `venturo-kinerja` plugin |
+| `make check-changelog` | fails when `lib/` or `pubspec.yaml` changed without an entry in [CHANGELOG.md](CHANGELOG.md) |
+| `make check-doc-sync` | fails when `ApiConstants`, a provider, a model, or an endpoint call changed without an update in [docs/api/](docs/api/README.md) |
+| `make hooks` | `git config core.hooksPath .githooks`: Conventional Commit subject + Space issue code `[ABC-123]` |
+
+`make` uses `fvm flutter` when FVM is installed; override with `FLUTTER=... DART=...`.
+The changed files are compared with `BASE`, which defaults to `git config kinerja.base`,
+then `origin/HEAD`, then `origin/production`. In a project created from this skeleton, set
+it once per clone: `git config kinerja.base origin/<target-branch>`.
+
+`make thresholds` needs the `venturo-kinerja` plugin installed in Claude Code (enabled by
+`.claude/settings.json`), or a checkout of
+[venturo-id/venturo-claude](https://github.com/venturo-id/venturo-claude):
+`KINERJA_PLUGIN_DIR=<checkout>/plugins/venturo-kinerja make thresholds`.
 
 ## Flavors & configuration
 
@@ -141,7 +170,9 @@ helpers), `.vscode/launch.json` (per-flavor run configs), `.gitignore` (secrets/
 ## Where to look
 
 - Adding a feature → `docs/ADD_FEATURE.md`
-- The rules → `docs/PATTERNS.md` and `CLAUDE.md`
+- The rules → `docs/PATTERNS.md`, `CLAUDE.md`, and `.claude/rules/`
+- Client-side API contract (endpoints, payload fields) → `docs/api/`
+- Changes per release → `CHANGELOG.md`
 - Using a component → `docs/COMPONENTS.md` (or open the **Components** tab in-app)
 - How the native look works → `docs/ADAPTIVE_UI.md`
 - Flavors (dev/staging/prod) → `docs/FLAVORS.md`
