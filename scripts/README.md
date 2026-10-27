@@ -12,7 +12,11 @@ its native flavor (`--flavor <flavor>`), and its config file
 | `run-prod.*`       | Run the **prod** flavor in debug.                                  |
 | `build-prod.*`     | Release **App Bundle + APK** for prod, obfuscated (symbols in `build/symbols/prod`). |
 
-Each comes in two forms: `*.ps1` (PowerShell, Windows) and `*.sh` (bash, macOS/Linux).
+Checks used by `make check` and CI (bash; see the root README, section "Checks"):
+`changed-files.sh`, `check-analyze.sh`, `check-format.sh`, `check-thresholds.sh`,
+`check-changelog.sh`, `check-doc-sync.sh`, `firebase-options-stub.sh`.
+
+Each run/build script comes in two forms: `*.ps1` (PowerShell, Windows) and `*.sh` (bash, macOS/Linux).
 The `run-*` scripts forward extra arguments, so you can append flags, e.g.
 `./scripts/run-dev.sh -d chrome` or `.\scripts\run-dev.ps1 -d emulator-5554`.
 

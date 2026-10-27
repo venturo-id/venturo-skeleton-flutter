@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [production]
+    # labeled/unlabeled: the "no-doc-change" label switches check-doc-sync off.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: origin/${{ github.base_ref }}
+      KINERJA_PLUGIN_DIR: ${{ github.workspace }}/venturo-claude/plugins/venturo-kinerja
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+          # format-check, thresholds, check-changelog and check-doc-sync compare
+          # with the merge base, which needs the history of both branches.
+          fetch-depth: 0
+
+      # thresholds.py: the structural counter of the Kinerja review, pinned.
+      - uses: actions/checkout@v4
+        with:
+          repository: venturo-id/venturo-claude
+          ref: 5bd53d384c024e6630dacac00b3c6d5176766c63
+          path: venturo-claude
+
+      - name: Flutter version from .fvmrc
+        id: fvm
+        run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.version }}
+          channel: stable
+          cache: true
+
+      - name: CLAUDE.md at most 200 lines
+        run: |
+          lines=$(wc -l < CLAUDE.md)
+          echo "CLAUDE.md: $lines lines"
+          if [ "$lines" -gt 200 ]; then
+            echo "::error file=CLAUDE.md::CLAUDE.md has $lines lines (max 200); move details to docs/ or .claude/rules/"
+            exit 1
+          fi
+
+      - name: flutter pub get
+        run: make get FLUTTER=flutter
+
+      # Neither analyze nor test reads env/<flavor>.json or the Firebase files;
+      # lib/firebase_options.dart (gitignored) gets a placeholder.
+      - name: flutter analyze
+        run: make analyze FLUTTER=flutter
+
+      - name: dart format (changed files)
+        run: make format-check DART=dart
+
+      - name: flutter test
+        run: make test FLUTTER=flutter
+
+      - name: Kinerja thresholds (changed Dart lines)
+        run: make thresholds
+
+      - name: CHANGELOG
+        run: make check-changelog
+
+      - name: Doc sync
+        env:
+          DOC_SYNC_SKIP: ${{ contains(github.event.pull_request.labels.*.name, 'no-doc-change') }}
+        run: make check-doc-sync
