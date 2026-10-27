@@ -29,8 +29,14 @@ kode Dart di `lib/` atau `pubspec.yaml` menambah entri di `## [Unreleased]`
   dari `.fvmrc`, batas 200 baris `CLAUDE.md`, lalu langkah `make check`; `thresholds.py`
   diambil dari `venturo-id/venturo-claude` yang dipin ke `5bd53d3`.
 - Template pull request (`.github/pull_request_template.md`).
+- Test: `ApiResult`, `BaseRepository.guard`, `BaseController` (`runGuarded`, `runAction`,
+  `ViewStatus`), `ProductsController` dengan repository palsu, dan widget test alur login.
 
 ### Changed
 
 - `analysis_options.yaml`: `avoid_print` dan `use_build_context_synchronously` bernilai error;
   lint `unawaited_futures` diaktifkan.
+
+### Removed
+
+- `test/widget_test.dart` (`expect(1 + 1, 2)`).
