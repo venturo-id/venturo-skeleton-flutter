@@ -29,6 +29,8 @@ kode Dart di `lib/` atau `pubspec.yaml` menambah entri di `## [Unreleased]`
   dari `.fvmrc`, batas 200 baris `CLAUDE.md`, lalu langkah `make check`; `thresholds.py`
   diambil dari `venturo-id/venturo-claude` yang dipin ke `5bd53d3`.
 - Template pull request (`.github/pull_request_template.md`).
+- `.claude/rules/` per folder: modul, controller, lapisan data, view, bootstrap, test, dan
+  dokumen API.
 - Test: `ApiResult`, `BaseRepository.guard`, `BaseController` (`runGuarded`, `runAction`,
   `ViewStatus`), `ProductsController` dengan repository palsu, dan widget test alur login.
 
@@ -36,6 +38,12 @@ kode Dart di `lib/` atau `pubspec.yaml` menambah entri di `## [Unreleased]`
 
 - `analysis_options.yaml`: `avoid_print` dan `use_build_context_synchronously` bernilai error;
   lint `unawaited_futures` diaktifkan.
+- `CLAUDE.md` ditulis ulang (71 → 118 baris, bahasa Indonesia): perintah, konvensi, gotcha,
+  larangan, standar review Kinerja, dan delegasi sub-agent. Ringkasan arsitektur dan daftar
+  dokumen dihapus (ada di `docs/`), aturan per folder dipindah ke `.claude/rules/`, kredensial
+  demo cukup di README.
+- `.gitignore`: `.claude/settings.json`, `.claude/venturo-kinerja.json`, dan `.claude/rules/`
+  ikut di-commit; state lokal `.claude/` lainnya tetap diabaikan.
 
 ### Removed
 

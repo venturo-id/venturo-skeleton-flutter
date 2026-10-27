@@ -18,7 +18,12 @@ doc/api/
 coverage/
 .fvm/
 .claude-flow/
-.claude/
+# Claude Code: share the repo settings, rules and Kinerja mode; keep local
+# state (settings.local.json, venturo-kinerja/) out of git.
+.claude/*
+!.claude/settings.json
+!.claude/venturo-kinerja.json
+!.claude/rules/
 
 
 # Symbolication / obfuscation output (keep these OUT of git; archive them in CI)
