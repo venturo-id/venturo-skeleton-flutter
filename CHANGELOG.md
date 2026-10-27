@@ -31,6 +31,8 @@ kode Dart di `lib/` atau `pubspec.yaml` menambah entri di `## [Unreleased]`
 - Template pull request (`.github/pull_request_template.md`).
 - `.claude/rules/` per folder: modul, controller, lapisan data, view, bootstrap, test, dan
   dokumen API.
+- `.claude/settings.json` (marketplace `venturo-tools`, plugin `venturo-kinerja` dan mod
+  `venturo-kinerja-hud`) dan `.claude/venturo-kinerja.json` (`"mode": "enforce"`).
 - Test: `ApiResult`, `BaseRepository.guard`, `BaseController` (`runGuarded`, `runAction`,
   `ViewStatus`), `ProductsController` dengan repository palsu, dan widget test alur login.
 
